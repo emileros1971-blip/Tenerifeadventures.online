@@ -27,7 +27,7 @@ function chatLink(message){
 }
 function inquiry(p){
  const offerText=promoActive()?' I’d like to ask about the bring-a-friend offer.':'';
- return chatLink('Hi! Which dates have seats on '+p.name+' ('+p.time.toLowerCase()+' · '+p.duration+')? Where is the pickup point?'+offerText);
+ return chatLink('Hi Tenerife Adventures! Which dates have seats on '+p.name+' ('+p.time.toLowerCase()+' · '+p.duration+')? Where is the pickup point?'+offerText);
 }
 function renderOffer(){
  const bar=$('#offerbar');
@@ -65,7 +65,7 @@ const privateTrips=[
  ['Personal coaching','Spend one-to-one time on a quiet walk or at a viewpoint. Tell us what you’d like to focus on.','Discuss coaching','a private coaching session'],
  ['A special request','Have a particular pickup, access need or celebration in mind? Tell us what would make the day work for you.','Share your idea','a tailor-made private trip']
 ];
-$('.options').innerHTML=privateTrips.map(([title,copy,cta,interest])=>`<article class="option"><h3>${title}</h3><p>${copy}</p><a target="_blank" rel="noopener noreferrer" href="${chatLink('Hi! Could you quote '+interest+' in Tenerife?')}">${cta}</a></article>`).join('');
+$('.options').innerHTML=privateTrips.map(([title,copy,cta,interest])=>`<article class="option"><h3>${title}</h3><p>${copy}</p><a target="_blank" rel="noopener noreferrer" href="${chatLink('Hi Tenerife Adventures! Could you quote '+interest+' in Tenerife?')}">${cta}</a></article>`).join('');
 function updatePrices(){
  renderOffer();
  renderCards();
@@ -80,7 +80,7 @@ window.addEventListener('hashchange',openAdLink);
 panel.addEventListener('close',()=>{
  if(location.hash.startsWith('#excursion-'))history.replaceState(null,'','#experiences');
 });
-document.querySelectorAll('.chat').forEach(el=>{el.href=chatLink('Hi! Which shared Tenerife excursions have upcoming departures from the south?');el.target='_blank';el.rel='noopener noreferrer'});
+document.querySelectorAll('.chat').forEach(el=>{el.href=chatLink('Hi Tenerife Adventures! Which shared trips have upcoming departures from the south?');el.target='_blank';el.rel='noopener noreferrer'});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)updatePrices()});
 updatePrices();
 openAdLink();
