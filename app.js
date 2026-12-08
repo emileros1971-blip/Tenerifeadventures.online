@@ -52,12 +52,10 @@ let active=null;
 function openPackage(p){
  active=p;
  const gallery=p.stops.map(id=>{const s=lookup(id);return `<article class="stop"><img src="${image(id)}" alt="${s.alt}"><div><h3>${s.name}</h3><p>${s.story}</p></div></article>`}).join('');
- $('#content').innerHTML=`<div class="offerbar detail-offer" hidden></div><img class="detailimg" src="${image(p.cover)}" alt="${lookup(p.cover).alt}"><div class="pad"><span class="kicker">${p.time.toUpperCase()} · ${p.duration.toUpperCase()} · UP TO SIX</span><h2 id="dialogtitle">${p.name}</h2><p>${p.intro}</p><div class="fare"><strong>${priceLabel()}</strong><p>${promoActive()?offer+'. Each paid seat covers one companion on the same shared departure. Solo seat €59.':'Pickup and return in the South Tenerife pickup area included.'}</p></div><a class="greenbtn inquiry" target="_blank" rel="noopener noreferrer" href="${inquiry(p)}">${waIcon} Check available times on WhatsApp</a><h3 class="routetitle">Along the route</h3>${gallery}<p class="note">${p.note} Times are approximate and include the return journey. We’ll confirm your pickup point, departure and seats by WhatsApp.</p><div class="detailactions"><a class="greenbtn" target="_blank" rel="noopener noreferrer" href="${inquiry(p)}">Ask about this departure</a><button class="linebtn back">See other excursions</button></div></div>`;
+ $('#content').innerHTML=`<div class="offerbar detail-offer" hidden></div><img class="detailimg" src="${image(p.cover)}" alt="${lookup(p.cover).alt}"><div class="pad"><span class="kicker">${p.time.toUpperCase()} · ${p.duration.toUpperCase()} · UP TO SIX</span><h2 id="dialogtitle">${p.name}</h2><p>${p.intro}</p><div class="fare"><strong>${priceLabel()}</strong><p>${promoActive()?offer+'. Each paid seat covers one companion on the same shared departure. Solo seat €59.':'Pickup and return in the South Tenerife pickup area included.'}</p></div><a class="greenbtn inquiry" href="${inquiry(p)}">${waIcon} Check available times on WhatsApp</a><h3 class="routetitle">Along the route</h3>${gallery}<p class="note">${p.note} Times are approximate and include the return journey. We’ll confirm your pickup point, departure and seats by WhatsApp.</p><div class="detailactions"><a class="greenbtn" href="${inquiry(p)}">Ask about this departure</a><button class="linebtn back">See other excursions</button></div></div>`;
  $('.back').onclick=()=>panel.close();
  renderOffer();
  $('.package-chat').href=inquiry(p);
- $('.package-chat').target='_blank';
- $('.package-chat').rel='noopener noreferrer';
  if(!panel.open)panel.showModal();
  $('#content').scrollTop=0;
 }
@@ -69,7 +67,7 @@ const privateTrips=[
  ['Private guided trip','For Anaga, Candelaria, Icod or Puerto de la Cruz, ask us to plan a dedicated route. We’ll quote the whole vehicle with pickup and return.','Request a private quote','a private guided excursion'],
  ['A special request','Have a particular pickup, access need or celebration in mind? Tell us what would make the day work for you.','Share your idea','a tailor-made private trip']
 ];
-$('.options').innerHTML=privateTrips.map(([title,copy,cta,interest])=>`<article class="option"><h3>${title}</h3><p>${copy}</p><a target="_blank" rel="noopener noreferrer" href="${chatLink('Hi Tenerife Adventures! Could you quote '+interest+' in Tenerife?')}">${cta}</a></article>`).join('');
+$('.options').innerHTML=privateTrips.map(([title,copy,cta,interest])=>`<article class="option"><h3>${title}</h3><p>${copy}</p><a href="${chatLink('Hi Tenerife Adventures! Could you quote '+interest+' in Tenerife?')}">${cta}</a></article>`).join('');
 function updatePrices(){
  renderOffer();
  renderCards();
@@ -84,7 +82,6 @@ window.addEventListener('hashchange',openAdLink);
 panel.addEventListener('close',()=>{
  if(location.hash.startsWith('#excursion-'))history.replaceState(null,'','#experiences');
 });
-document.querySelectorAll('.chat').forEach(el=>{el.href=chatLink('Hi Tenerife Adventures! Which shared trips have upcoming departures from the south?');el.target='_blank';el.rel='noopener noreferrer'});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)updatePrices()});
 updatePrices();
 openAdLink();
