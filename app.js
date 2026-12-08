@@ -34,17 +34,17 @@ function renderOffer(){
  bar.hidden=!promoActive();
  bar.innerHTML='<strong>'+offer+'</strong><span class="separator"> · </span>€59 for two on shared excursions · Through 1 January 2027';
 }
-let filter='All excursions';
-const filters=['All excursions',...packages.map(p=>p.theme)];
+let filter=null;
+const filters=packages.map(p=>p.theme);
 $('.filters').innerHTML=filters.map(name=>'<button aria-pressed="'+(name===filter)+'">'+name+'</button>').join('');
 function renderCards(){
- const visible=packages.filter(p=>filter==='All excursions'||p.theme===filter);
+ const visible=packages.filter(p=>!filter||p.theme===filter);
  $('#cards').innerHTML=visible.map(p=>`<button class="package" data-package="${p.id}"><span class="package-photo"><img loading="lazy" src="${image(p.cover)}" alt="${lookup(p.cover).alt}"><span class="time">${p.time} · ${p.duration}</span></span><span class="package-body"><strong>${p.name}</strong><span class="route">${p.route}</span><span class="package-foot"><b>${priceLabel()}</b><span>View excursion</span></span></span></button>`).join('');
 }
 $('.filters').onclick=e=>{
  if(e.target.tagName!=='BUTTON')return;
- filter=e.target.textContent;
- for(const b of $('.filters').children)b.setAttribute('aria-pressed',b===e.target);
+ filter=filter===e.target.textContent?null:e.target.textContent;
+ for(const b of $('.filters').children)b.setAttribute('aria-pressed',b.textContent===filter);
  renderCards();
 };
 let active=null;
@@ -62,7 +62,6 @@ panel.onclick=e=>{if(e.target!==panel)return;const r=panel.getBoundingClientRect
 panel.addEventListener('close',()=>{active=null});
 const privateTrips=[
  ['Private guided trip','For Anaga, Candelaria, Icod or Puerto de la Cruz, ask us to plan a dedicated route. We’ll quote the whole vehicle with pickup and return.','Request a private quote','a private guided excursion'],
- ['Personal coaching','Spend one-to-one time on a quiet walk or at a viewpoint. Tell us what you’d like to focus on.','Discuss coaching','a private coaching session'],
  ['A special request','Have a particular pickup, access need or celebration in mind? Tell us what would make the day work for you.','Share your idea','a tailor-made private trip']
 ];
 $('.options').innerHTML=privateTrips.map(([title,copy,cta,interest])=>`<article class="option"><h3>${title}</h3><p>${copy}</p><a target="_blank" rel="noopener noreferrer" href="${chatLink('Hi Tenerife Adventures! Could you quote '+interest+' in Tenerife?')}">${cta}</a></article>`).join('');
