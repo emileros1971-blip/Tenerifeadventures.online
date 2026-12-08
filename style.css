@@ -41,3 +41,5 @@ section:target>.section-offer:not([hidden]){display:block;margin-bottom:24px}
 #panel .close{position:absolute;top:8px;right:8px;float:none;margin:0}
 .detail-offer{padding-inline:56px}
 @media(max-width:600px){#panel{width:100%;max-width:100%;max-height:100dvh;height:100dvh;border-radius:0}#panel #content{flex:1}}
+.location-link small{display:block;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:600px){footer.wrap{flex-wrap:wrap}}
