@@ -30,9 +30,10 @@ function inquiry(p){
  return chatLink('Hi Tenerife Adventures! Which dates have seats on '+p.name+' ('+p.time.toLowerCase()+' · '+p.duration+')? Where is the pickup point?'+offerText);
 }
 function renderOffer(){
- const bar=$('#offerbar');
+ document.querySelectorAll('.offerbar').forEach(bar=>{
  bar.hidden=!promoActive();
  bar.innerHTML='<strong>'+offer+'</strong><span class="separator"> · </span>€59 for two on shared excursions · Through 1 January 2027';
+ });
 }
 let filter=null;
 const filters=packages.map(p=>p.theme);
@@ -51,10 +52,14 @@ let active=null;
 function openPackage(p){
  active=p;
  const gallery=p.stops.map(id=>{const s=lookup(id);return `<article class="stop"><img src="${image(id)}" alt="${s.alt}"><div><h3>${s.name}</h3><p>${s.story}</p></div></article>`}).join('');
- $('#content').innerHTML=`<img class="detailimg" src="${image(p.cover)}" alt="${lookup(p.cover).alt}"><div class="pad"><span class="kicker">${p.time.toUpperCase()} · ${p.duration.toUpperCase()} · UP TO SIX</span><h2 id="dialogtitle">${p.name}</h2><p>${p.intro}</p><div class="fare"><strong>${priceLabel()}</strong><p>${promoActive()?offer+'. Each paid seat covers one companion on the same shared departure. Solo seat €59.':'Pickup and return in the South Tenerife pickup area included.'}</p></div><a class="greenbtn inquiry" target="_blank" rel="noopener noreferrer" href="${inquiry(p)}">${waIcon} Check dates on WhatsApp</a><h3 class="routetitle">Along the route</h3>${gallery}<p class="note">${p.note} Times are approximate and include the return journey. We’ll confirm your pickup point, departure and seats by WhatsApp.</p><div class="detailactions"><a class="greenbtn" target="_blank" rel="noopener noreferrer" href="${inquiry(p)}">Ask about this departure</a><button class="linebtn back">See other excursions</button></div></div>`;
+ $('#content').innerHTML=`<div class="offerbar detail-offer" hidden></div><img class="detailimg" src="${image(p.cover)}" alt="${lookup(p.cover).alt}"><div class="pad"><span class="kicker">${p.time.toUpperCase()} · ${p.duration.toUpperCase()} · UP TO SIX</span><h2 id="dialogtitle">${p.name}</h2><p>${p.intro}</p><div class="fare"><strong>${priceLabel()}</strong><p>${promoActive()?offer+'. Each paid seat covers one companion on the same shared departure. Solo seat €59.':'Pickup and return in the South Tenerife pickup area included.'}</p></div><a class="greenbtn inquiry" target="_blank" rel="noopener noreferrer" href="${inquiry(p)}">${waIcon} Check available times on WhatsApp</a><h3 class="routetitle">Along the route</h3>${gallery}<p class="note">${p.note} Times are approximate and include the return journey. We’ll confirm your pickup point, departure and seats by WhatsApp.</p><div class="detailactions"><a class="greenbtn" target="_blank" rel="noopener noreferrer" href="${inquiry(p)}">Ask about this departure</a><button class="linebtn back">See other excursions</button></div></div>`;
  $('.back').onclick=()=>panel.close();
+ renderOffer();
+ $('.package-chat').href=inquiry(p);
+ $('.package-chat').target='_blank';
+ $('.package-chat').rel='noopener noreferrer';
  if(!panel.open)panel.showModal();
- panel.scrollTop=0;
+ $('#content').scrollTop=0;
 }
 $('#cards').onclick=e=>{const card=e.target.closest('[data-package]');if(card)openPackage(packages.find(p=>p.id===card.dataset.package))};
 $('.close').onclick=()=>panel.close();

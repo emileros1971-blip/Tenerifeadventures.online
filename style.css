@@ -28,3 +28,16 @@ em,.scene span{font-style:normal}h1,h2,.package-body strong{font-family:Georgia,
  .hero{height:auto;max-height:none;min-height:max(590px,76svh)}
 }
 @media(max-width:600px){.filters{gap:7px}.filters button{padding:7px 12px}}
+
+body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+.page-scroll{flex:1;min-height:0;overflow:auto;scroll-behavior:smooth}
+.booking-strip{display:flex;flex:none;justify-content:center;align-items:center;gap:10px;width:100%;min-height:48px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#14623f;color:white;font-size:15px;font-weight:700;text-align:center}
+.booking-strip:hover,.booking-strip:focus-visible{background:#104f33}
+.booking-strip svg{width:22px;height:22px}
+.section-offer{display:none}
+section:target>.section-offer:not([hidden]){display:block;margin-bottom:24px}
+#panel[open]{display:flex;flex-direction:column;overflow:hidden}
+#panel #content{min-height:0;overflow:auto;overscroll-behavior:contain}
+#panel .close{position:absolute;top:8px;right:8px;float:none;margin:0}
+.detail-offer{padding-inline:56px}
+@media(max-width:600px){#panel{width:100%;max-width:100%;max-height:100dvh;height:100dvh;border-radius:0}#panel #content{flex:1}}
