@@ -23,7 +23,7 @@ function priceLabel(){
  return promoActive()?'€59 for two · Book by 1 January':'€59 per person';
 }
 function chatLink(message){
- return 'https://wa.me/34711002038?text='+encodeURIComponent(message);
+ return 'booking.html?text='+encodeURIComponent(message);
 }
 function inquiry(p){
  const offerText=promoActive()?' I’d like to ask about the bring-a-friend offer.':'';

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#14623f"><meta name="robots" content="noindex"><title>Booking enquiry | Tenerife Adventures</title><link rel="icon" href="compass.svg"><style>
+*{box-sizing:border-box}body{margin:0;background:#faf9f4;color:#21392f;font:16px/1.5 system-ui,sans-serif}main{max-width:38rem;padding:clamp(20px,5vw,48px);margin:4vh auto}header{display:flex;align-items:center;gap:12px;font-weight:650}header img{width:38px}h1{font:400 clamp(36px,8vw,52px)/1.1 Georgia,serif;margin:30px 0 16px}label,textarea{display:block;width:100%}textarea{margin-top:8px;resize:vertical;min-height:112px;padding:12px;color:inherit;font:inherit;border:1px solid #9fae9e;border-radius:6px;background:white}nav{display:grid;gap:10px;margin:18px 0}a,button{color:#145c39}nav a{text-align:center;border-radius:24px;padding:12px;text-decoration:none;border:1px solid #6c8372;font-weight:650}nav a:first-child{background:#14623f;border-color:#14623f;color:white}button{background:none;border:0;text-decoration:underline;font:inherit;cursor:pointer}aside{border-top:1px solid #c9d1c5;padding-top:16px}aside p{margin:5px 0}a:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid #c28a2f;outline-offset:3px}
+</style></head><body><main><header><img src="compass.svg" alt="">Tenerife Adventures</header><h1>Your booking enquiry</h1><p>Send your message to Emil on WhatsApp to check availability or request a quote.</p><label for="message">Your message</label><textarea id="message">Hi Tenerife Adventures! Could you check availability for my trip?</textarea><nav aria-label="Send your enquiry"><a id="app" href="whatsapp://send?phone=34711002038">Open WhatsApp app</a><a id="web" href="https://web.whatsapp.com/send?phone=34711002038">Use WhatsApp Web</a></nav><aside><p>If WhatsApp doesn’t open, start a chat with <strong>+34 711 002 038</strong> or <a href="tel:+34711002038">call Emil</a>.</p><button id="copy" type="button">Copy enquiry</button><span role="status" id="status"></span></aside><p><a href="./#experiences">Back to excursions</a></p></main><script>
+const field=document.getElementById('message');
+field.value=new URLSearchParams(location.search).get('text')||field.value;
+function updateLinks(){
+ const query=new URLSearchParams({phone:'34711002038',text:field.value});
+ document.getElementById('app').href='whatsapp://send?'+query;
+ document.getElementById('web').href='https://web.whatsapp.com/send?'+query;
+}
+field.addEventListener('input',updateLinks);
+updateLinks();
+document.getElementById('copy').onclick=async()=>{
+ const status=document.getElementById('status');
+ try{await navigator.clipboard.writeText(field.value);status.textContent='Message copied.'}
+ catch{field.focus();field.select();status.textContent='Message selected. Choose Copy.'}
+};
+</script></body></html>
